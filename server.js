@@ -2,6 +2,7 @@ require('dotenv').config();
 const express = require("express");
 const bcrypt = require("bcrypt");
 const base64 = require("base-64");
+const cors = require("cors");
 const {MongoClient,ObjectId}=require("mongodb");
 const app = express();
 app.use(express.json());
@@ -50,7 +51,15 @@ async function basicAuthMiddleware(req, res, next) {
   }
 }
 
+app.use(
+  cors({
+    origin: "http://localhost:5173",
+    credentials: true,
+  })
+);
+
 app.use(basicAuthMiddleware);
+
 
 app.post('/signup', async (req, res) => {
   const { email, password, confirmPassword, role = 'user' } = req.body;
