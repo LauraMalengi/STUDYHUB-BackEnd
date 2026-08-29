@@ -60,7 +60,6 @@ app.use(
 
 app.use(basicAuthMiddleware);
 
-
 app.post('/signup', async (req, res) => {
   const { email, password, confirmPassword, role = 'user' } = req.body;
   if (!email || !password || !confirmPassword) {
