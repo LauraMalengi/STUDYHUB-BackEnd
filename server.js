@@ -7,7 +7,7 @@ const {MongoClient,ObjectId}=require("mongodb");
 const app = express();
 app.use(express.json());
 const uri = process.env.MONGODB_URI;
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3001;
 let client, db;
 
 async function connectToMongo(){
