@@ -491,7 +491,7 @@ app.get("/payment/:id", async (req, res) => {
 
         if (!user) {
             return res.status(404).json({
-                message: "Payment not found"
+                message: "Payment notound"
             });
         }
 
