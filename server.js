@@ -82,7 +82,7 @@ app.post('/signup', async (req, res) => {
       role,
       createdAt: new Date()
     });
-    res.status(201).json({ message: 'User created', userId: result.insertedId });
+    res.status(201).json({ message: 'User Created', userId: result.insertedId });
   } catch (err) {
     console.error('Signup error:', err);
     res.status(500).json({ message: 'Signup failed' });
