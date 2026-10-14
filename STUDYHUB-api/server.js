@@ -52,10 +52,13 @@
     }
 
     app.use(
-    cors({
-        origin: "http://100.60.192.143:3001",
-        credentials: true,
-    })
+   cors({
+    origin: [
+        "http://localhost:5173",
+        "http://studyhub123456.s3-website-us-east-1.amazonaws.com"
+    ],
+    credentials: true,
+})
     );
 
     app.use(basicAuthMiddleware);
