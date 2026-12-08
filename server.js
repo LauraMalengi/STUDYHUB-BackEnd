@@ -13,7 +13,7 @@ let client, db;
 async function connectToMongo(){
     client = new MongoClient(uri);
     await client.connect();
-    db = client.db("StudyHub");
+    db = client.db("studyhub");
     console.log("CONNECTED to mongodb")
 }
 
@@ -53,7 +53,7 @@ async function basicAuthMiddleware(req, res, next) {
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+     origin: ["http://localhost:5173", "http://localhost:5174"],
     credentials: true,
   })
 );
@@ -62,6 +62,8 @@ app.use(basicAuthMiddleware);
 
 app.post('/signup', async (req, res) => {
   const { email, password, confirmPassword, role = 'user' } = req.body;
+console.log("Signup request received:", req.body);
+console.log("Database available:", !!db);
   if (!email || !password || !confirmPassword) {
     return res.status(400).json({ message: 'Missing fields' });
   }
@@ -84,9 +86,10 @@ app.post('/signup', async (req, res) => {
     });
     res.status(201).json({ message: 'User Created', userId: result.insertedId });
   } catch (err) {
-    console.error('Signup error:', err);
-    res.status(500).json({ message: 'Signup failed' });
-  }
+  console.error('Signup error:', err.message);
+  console.error(err.stack);
+  res.status(500).json({ message: 'Signup failed' });
+}
 });
 
 app.post('/login', async (req, res) => {
